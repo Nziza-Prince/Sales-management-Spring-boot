@@ -1,0 +1,34 @@
+# Line ending configuration
+# Ensure consistent line endings across different operating systems
+
+# Default behavior: convert to LF on commit, checkout as-is
+* text=auto eol=lf
+
+# Shell scripts must use LF
+/mvnw text eol=lf
+*.sh text eol=lf
+
+# Windows scripts must use CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Source code files use LF
+*.java text eol=lf
+*.xml text eol=lf
+*.properties text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.sql text eol=lf
+*.json text eol=lf
+*.http text eol=lf
+
+# Binary files
+*.jar binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+

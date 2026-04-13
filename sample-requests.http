@@ -1,0 +1,333 @@
+### Sales & Inventory Management API - Sample Requests
+### Base URL
+@baseUrl = http://localhost:8080
+@token = YOUR_JWT_TOKEN_HERE
+
+### ============================================
+### AUTHENTICATION
+### ============================================
+
+### 1. Login as Admin
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+### 2. Login as Manager
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "manager",
+  "password": "admin123"
+}
+
+### 3. Login as Cashier
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "cashier",
+  "password": "admin123"
+}
+
+### 4. Register New User (Admin only)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "newuser",
+  "email": "newuser@sales.com",
+  "password": "password123",
+  "fullName": "New User",
+  "role": "CASHIER"
+}
+
+### ============================================
+### CATEGORIES
+### ============================================
+
+### 5. Get All Categories
+GET {{baseUrl}}/api/categories
+Authorization: Bearer {{token}}
+
+### 6. Get Category by ID
+GET {{baseUrl}}/api/categories/1
+Authorization: Bearer {{token}}
+
+### 7. Create Category
+POST {{baseUrl}}/api/categories
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Office Supplies",
+  "description": "Office and stationery items"
+}
+
+### 8. Update Category
+PUT {{baseUrl}}/api/categories/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Electronics Updated",
+  "description": "Updated description for electronics"
+}
+
+### 9. Delete Category
+DELETE {{baseUrl}}/api/categories/9
+Authorization: Bearer {{token}}
+
+### ============================================
+### SUPPLIERS
+### ============================================
+
+### 10. Get All Suppliers
+GET {{baseUrl}}/api/suppliers
+Authorization: Bearer {{token}}
+
+### 11. Get Supplier by ID
+GET {{baseUrl}}/api/suppliers/1
+Authorization: Bearer {{token}}
+
+### 12. Create Supplier
+POST {{baseUrl}}/api/suppliers
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Global Tech Supplies",
+  "phone": "+1234567890",
+  "email": "contact@globaltech.com",
+  "address": "123 Business Park, Tech City, CA 94000"
+}
+
+### 13. Update Supplier
+PUT {{baseUrl}}/api/suppliers/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Tech Supplies Inc - Updated",
+  "phone": "+1234567890",
+  "email": "updated@techsupplies.com",
+  "address": "456 New Address, Silicon Valley, CA"
+}
+
+### 14. Delete Supplier
+DELETE {{baseUrl}}/api/suppliers/6
+Authorization: Bearer {{token}}
+
+### ============================================
+### PRODUCTS
+### ============================================
+
+### 15. Get All Products (Paginated)
+GET {{baseUrl}}/api/products?page=0&size=10&sortBy=name
+Authorization: Bearer {{token}}
+
+### 16. Get Product by ID
+GET {{baseUrl}}/api/products/1
+Authorization: Bearer {{token}}
+
+### 17. Search Products by Name
+GET {{baseUrl}}/api/products/search?name=laptop&page=0&size=10
+Authorization: Bearer {{token}}
+
+### 18. Get Products by Category
+GET {{baseUrl}}/api/products/category/1?page=0&size=10
+Authorization: Bearer {{token}}
+
+### 19. Get Low Stock Products
+GET {{baseUrl}}/api/products/low-stock
+Authorization: Bearer {{token}}
+
+### 20. Create Product
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "MacBook Pro 16",
+  "description": "Apple MacBook Pro 16-inch with M3 chip",
+  "price": 2499.99,
+  "quantity": 15,
+  "barcode": "MBP16001",
+  "categoryId": 1,
+  "supplierId": 1,
+  "lowStockThreshold": 5
+}
+
+### 21. Update Product
+PUT {{baseUrl}}/api/products/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Laptop Dell XPS 15 - Updated",
+  "description": "High-performance laptop with 32GB RAM",
+  "price": 1399.99,
+  "quantity": 30,
+  "barcode": "LAP001",
+  "categoryId": 1,
+  "supplierId": 1,
+  "lowStockThreshold": 5
+}
+
+### 22. Delete Product
+DELETE {{baseUrl}}/api/products/15
+Authorization: Bearer {{token}}
+
+### ============================================
+### SALES
+### ============================================
+
+### 23. Get All Sales (Paginated)
+GET {{baseUrl}}/api/sales?page=0&size=10
+Authorization: Bearer {{token}}
+
+### 24. Get Sale by ID
+GET {{baseUrl}}/api/sales/1
+Authorization: Bearer {{token}}
+
+### 25. Create Sale - Single Item
+POST {{baseUrl}}/api/sales
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "customerName": "John Doe",
+  "paymentMethod": "CASH",
+  "notes": "Walk-in customer",
+  "items": [
+    {
+      "productId": 4,
+      "quantity": 2
+    }
+  ]
+}
+
+### 26. Create Sale - Multiple Items
+POST {{baseUrl}}/api/sales
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "customerName": "Jane Smith",
+  "paymentMethod": "CREDIT_CARD",
+  "notes": "Regular customer",
+  "items": [
+    {
+      "productId": 1,
+      "quantity": 1
+    },
+    {
+      "productId": 4,
+      "quantity": 3
+    },
+    {
+      "productId": 9,
+      "quantity": 5
+    }
+  ]
+}
+
+### 27. Create Sale - Large Order
+POST {{baseUrl}}/api/sales
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "customerName": "ABC Corporation",
+  "paymentMethod": "BANK_TRANSFER",
+  "notes": "Bulk order for office",
+  "items": [
+    {
+      "productId": 1,
+      "quantity": 5
+    },
+    {
+      "productId": 5,
+      "quantity": 10
+    },
+    {
+      "productId": 11,
+      "quantity": 3
+    }
+  ]
+}
+
+### ============================================
+### DASHBOARD & REPORTS
+### ============================================
+
+### 28. Get Dashboard Data
+GET {{baseUrl}}/api/dashboard
+Authorization: Bearer {{token}}
+
+### ============================================
+### ERROR SCENARIOS (For Testing)
+### ============================================
+
+### 29. Invalid Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "invalid",
+  "password": "wrong"
+}
+
+### 30. Create Product with Invalid Data
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "",
+  "price": -10,
+  "quantity": -5
+}
+
+### 31. Create Sale with Insufficient Stock
+POST {{baseUrl}}/api/sales
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "customerName": "Test Customer",
+  "items": [
+    {
+      "productId": 1,
+      "quantity": 10000
+    }
+  ]
+}
+
+### 32. Get Non-existent Product
+GET {{baseUrl}}/api/products/99999
+Authorization: Bearer {{token}}
+
+### 33. Duplicate Category Name
+POST {{baseUrl}}/api/categories
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Electronics",
+  "description": "This should fail - duplicate name"
+}
+
+### ============================================
+### SWAGGER DOCUMENTATION
+### ============================================
+
+### 34. Access Swagger UI
+# Open in browser: http://localhost:8080/swagger-ui.html
+
+### 35. Access API Docs JSON
+GET {{baseUrl}}/api-docs
